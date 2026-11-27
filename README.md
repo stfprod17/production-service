@@ -1,117 +1,119 @@
 # Nexora
 
-Современный интернет-магазин с каталогом товаров, фильтрами, авторизацией администратора и корзиной.
+A modern online store with a product catalog, filters, administrator authentication, and a shopping cart.
 
-## Возможности
+## Features
 
-- просмотр каталога товаров;
-- поиск, фильтрация по категории и диапазону цен;
-- сортировка товаров;
-- отдельная страница товара с описанием и фотографией;
-- добавление товаров в корзину;
-- изменение количества и удаление товаров из корзины;
-- добавление, редактирование и удаление товаров для администратора;
-- загрузка фотографий товаров;
-- Swagger-документация API;
-- PostgreSQL и автоматические миграции;
-- запуск всего проекта через Docker Compose.
+- Browse the product catalog
+- Search and filter products by category and price range
+- Sort products
+- Open a separate product page with a description and image
+- Add products to the shopping cart
+- Change product quantities and remove products from the cart
+- Create, update, and delete products as an administrator
+- Upload product images
+- Swagger API documentation
+- PostgreSQL database with automatic migrations
+- Run the entire project using Docker Compose
 
-## Стек
+## Tech Stack
 
-| Часть | Технологии |
+| Component | Technologies |
 | --- | --- |
 | Backend | Go, net/http, gRPC |
 | Database | PostgreSQL |
 | Frontend | HTML, CSS, JavaScript |
-| API docs | Swagger |
+| API Documentation | Swagger |
 | Infrastructure | Docker, Docker Compose |
 | Migrations | Goose |
 
-## Структура проекта
+## Project Structure
 
 ```text
-cmd/app                  точка запуска приложения
-configs                  конфигурация приложения
-internal/app             HTTP-, gRPC-сервер и маршруты
-internal/domain          доменная логика товаров
-internal/dal             миграции PostgreSQL
-pkg                      общие пакеты и клиенты
-web                      frontend Nexora
-docs                     Swagger-документация
-Dockerfile               production-образ приложения
-docker-compose.yml       приложение и PostgreSQL
+cmd/app                  application entry point
+configs                  application configuration
+internal/app             HTTP, gRPC server, and routing
+internal/domain          product domain logic
+internal/dal             PostgreSQL migrations
+pkg                      shared packages and clients
+web                      Nexora frontend
+docs                     Swagger documentation
+Dockerfile               production Docker image
+docker-compose.yml       application and PostgreSQL services
 ```
 
-## Запуск через Docker
+## Running with Docker
 
-Требования:
+### Requirements
 
-- Docker Desktop;
-- Git.
+- Docker Desktop
+- Git
 
-Клонирование проекта:
+### Clone the Project
 
 ```bash
 git clone https://github.com/stfprod17/production-service.git
 cd production-service
 ```
 
-Запуск:
+### Start the Application
 
 ```bash
 docker compose up --build
 ```
 
-После запуска:
+After startup:
 
-- приложение: http://localhost:10000
-- Swagger: http://localhost:10000/swagger/index.html
+- Application: http://localhost:10000
+- Swagger UI: http://localhost:10000/swagger/index.html
 - PostgreSQL: localhost:5432
 
-Остановка:
+### Stop the Application
 
 ```bash
 docker compose down
 ```
 
-## Авторизация администратора
+## Administrator Authentication
 
-Административные операции требуют входа. Значения по умолчанию для локальной разработки:
+Administrator operations require authentication.
+
+Default credentials for local development:
 
 ```text
 Email: admin@example.com
 Password: admin
 ```
 
-Для production обязательно задайте собственные переменные `ADMIN_EMAIL` и `ADMIN_PWD`.
+For production, set your own `ADMIN_EMAIL` and `ADMIN_PWD` environment variables.
 
 ## API
 
-| Метод | Endpoint | Назначение |
+| Method | Endpoint | Description |
 | --- | --- | --- |
-| GET | `/api/products` | список товаров |
-| GET | `/api/products/:id` | один товар |
-| POST | `/api/products` | создать товар |
-| PUT | `/api/products/:id` | обновить товар |
-| DELETE | `/api/products/:id` | удалить товар |
-| POST | `/api/auth/login` | вход администратора |
-| GET | `/api/health` | проверка состояния сервиса |
+| GET | `/api/products` | List products |
+| GET | `/api/products/:id` | Get a single product |
+| POST | `/api/products` | Create a product |
+| PUT | `/api/products/:id` | Update a product |
+| DELETE | `/api/products/:id` | Delete a product |
+| POST | `/api/auth/login` | Administrator login |
+| GET | `/api/health` | Health check |
 
-## Контракты
+## Service Contracts
 
-Protobuf-контракты находятся в отдельном репозитории:
+The Protobuf contracts are stored in a separate repository:
 
 https://github.com/stfprod17/production-service-contracts
 
-## Локальный запуск Go
+## Local Go Run
 
 ```bash
 go mod tidy
 go run ./cmd/app -config configs/config.local.yaml
 ```
 
-Для локального запуска PostgreSQL должен быть доступен, а необходимые переменные подключения заданы в окружении.
+For local execution, PostgreSQL must be available and the required connection variables must be configured in the environment.
 
-## Статус проекта
+## Project Status
 
-Проект создан как production-style интернет-магазин: с отдельными слоями доменной логики, PostgreSQL-хранилищем, миграциями, HTTP/gRPC API и frontend-интерфейсом.
+This project is a production-style online store with separate domain logic, PostgreSQL storage, database migrations, HTTP/gRPC APIs, and a frontend interface.
