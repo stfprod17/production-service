@@ -1,0 +1,16 @@
+http:
+  ip: 0.0.0.0
+  port: 10000
+  read-timeout: 15s
+  write-timeout: 15s
+grpc:
+  ip: 0.0.0.0
+  port: 50051
+app:
+  log-level: info
+postgresql:
+  username: postgres
+  password: app
+  host: db
+  port: "5432"
+  database: production_service

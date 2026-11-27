@@ -1,0 +1,9 @@
+app.exe
+*.exe
+*.log
+.env
+.env.*
+configs/config.local.yaml
+.idea/
+.vscode/
+.DS_Store
